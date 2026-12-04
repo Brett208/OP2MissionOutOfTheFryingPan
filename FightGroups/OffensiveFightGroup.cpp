@@ -1,6 +1,8 @@
 #include "OffensiveFightGroup.h"
 #include "../MapRectEx.h"
 
+#include <algorithm>
+
 void OffensiveFightGroup::Initialize(MAP_RECT guardedRect, std::vector<Unit> vehicleFactories, const std::vector<TargetTankCount>& targetTankCounts)
 {
 	FightGroupOverlay::Initialize(guardedRect, vehicleFactories);
@@ -184,7 +186,10 @@ void OffensiveFightGroup::UpdateTaskedFightGroup(FightGroupTarget& fightGroupWit
 		if (!fightGroupWithTarget.building.IsLive())
 		{
 			FightGroupTarget fightGroupTarget = fightGroupWithTarget;
-			fightGroupsWithTarget.erase(std::remove(fightGroupsWithTarget.begin(), fightGroupsWithTarget.end(), fightGroupWithTarget), fightGroupsWithTarget.end());
+			fightGroupsWithTarget.erase(
+				std::remove_if(fightGroupsWithTarget.begin(), fightGroupsWithTarget.end(),
+					[&fightGroupTarget](const FightGroupTarget& target) { return target.fightGroup == fightGroupTarget.fightGroup; }),
+				fightGroupsWithTarget.end());
 			TaskFightGroup(*fightGroupTarget.fightGroup);
 		}
 	}
