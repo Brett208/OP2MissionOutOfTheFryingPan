@@ -46,7 +46,7 @@ private:
 			fightGroup->SetIdleRect(rect);
 		}
 
-/*		LOCATION GetNextWaypoint() const
+		LOCATION GetNextWaypoint() const
 		{
 			if (!waypoints.empty())
 			{
@@ -56,7 +56,7 @@ private:
 			{
 				return LOCATION{ 1 + X_, 1 + Y_ };
 			}
-		}*/
+		}
 	};
 
 	std::vector<FightGroupTarget> fightGroupsWithTarget;
