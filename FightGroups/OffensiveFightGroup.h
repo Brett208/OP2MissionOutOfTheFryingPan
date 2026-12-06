@@ -39,7 +39,7 @@ private:
 			return waypoints.empty();
 		}
 
-		void CommenceAttack()
+		void CommenceAttack() const
 		{
 			// Set the fight group to idle in a rectangle around the target building so that it can attack the building without wandering off
 			MAP_RECT rect = MapEx::GetRectCenteredOnLoc(building.Location(), 10);
@@ -65,6 +65,7 @@ private:
 	const int percentageVehiclesRequiredAtWaypoint = 75;
 
 	bool IsWaypointReached(const LOCATION& loc, FightGroupOverlay& fightGroup) const;
+	void MoveToNextWaypoint(const LOCATION& loc, FightGroupOverlay& fightGroup);
 	void TaskFightGroup(FightGroupOverlay& group);
 	void AttackBuilding(FightGroupOverlay& group, const std::vector<map_id>& buildingTypes);
 	void GetHumanBuildings(std::vector<Unit>& buildingsOut, const std::vector<map_id>& buildingTypes, const MAP_RECT& region);

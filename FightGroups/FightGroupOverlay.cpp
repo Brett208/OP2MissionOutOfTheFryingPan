@@ -61,6 +61,13 @@ float FightGroupOverlay::PercentageVehiclesInRect(const MAP_RECT& rect) const
 	return (totalFightGroupCount > 0) ? (100.0f * unitsInRect / totalFightGroupCount) : 0.0f;
 }
 
+void FightGroupOverlay::MoveTo(const LOCATION& loc)
+{
+	for (Unit& tank : tanks) {
+		tank.DoMove(loc);
+	}
+}
+
 void FightGroupOverlay::ClearTargetCount()
 {
 	fightGroup.ClearTargCount();

@@ -177,6 +177,7 @@ void OffensiveFightGroup::UpdateTaskedFightGroup(FightGroupTarget& fightGroupWit
 			if (IsWaypointReached(fightGroupWithTarget.GetNextWaypoint(), *fightGroupWithTarget.fightGroup))
 			{
 				fightGroupWithTarget.waypoints.erase(fightGroupWithTarget.waypoints.begin());
+				MoveToNextWaypoint(fightGroupWithTarget.GetNextWaypoint(), *fightGroupWithTarget.fightGroup);
 			}
 		}
 	}
@@ -202,4 +203,9 @@ void OffensiveFightGroup::SetTargetRegions(const std::vector<TargetRegion>& targ
 bool OffensiveFightGroup::IsWaypointReached(const LOCATION& loc, FightGroupOverlay& fightGroup) const
 {
 	return fightGroup.PercentageVehiclesInRect(MapEx::GetRectCenteredOnLoc(loc, 10)) >= percentageVehiclesRequiredAtWaypoint;
+}
+
+void OffensiveFightGroup::MoveToNextWaypoint(const LOCATION& loc, FightGroupOverlay& fightGroup)
+{
+	fightGroup.MoveTo(loc);
 }

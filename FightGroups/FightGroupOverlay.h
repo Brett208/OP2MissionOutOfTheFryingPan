@@ -21,6 +21,7 @@ public:
 	int vehicleFactoryCount() { return vehicleFactories.size(); }
 
 	float PercentageVehiclesInRect(const MAP_RECT& rect) const;
+	void MoveTo(const LOCATION& loc);
 	inline void SetIdleRect(MAP_RECT rect) { fightGroup.SetRect(rect); }
 	void BasicAttack();
 
