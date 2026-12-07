@@ -39,7 +39,7 @@ private:
 			return waypoints.empty();
 		}
 
-		void CommenceAttack() const
+		void CommenceAttack()
 		{
 			// Set the fight group to idle in a rectangle around the target building so that it can attack the building without wandering off
 			MAP_RECT rect = MapEx::GetRectCenteredOnLoc(building.Location(), 10);
