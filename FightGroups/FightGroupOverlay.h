@@ -48,7 +48,6 @@ protected:
 	int GetFightGroupCount() const;
 
 	void TakeUnit(Unit& unit);
-	//FightGroup GetFightGroup() const;
 	int targetCount = 0;
 
 private:
