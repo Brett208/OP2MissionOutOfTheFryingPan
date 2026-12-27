@@ -21,6 +21,5 @@ std::string BaseOffensiveFightGroupManager::DebugMessage()
 {
 	return std::string("debugOFG: ") +
 		std::string("Owner: ") + std::to_string(aiPlayerNum) +
-		std::string(", Human Count : ") + std::to_string(humanPlayerCount) +
-		std::string(", Factories : ") + std::to_string(offensiveFightGroup.vehicleFactoryCount());
+		std::string(", Human Count : ") + std::to_string(humanPlayerCount);
 }
