@@ -12,7 +12,7 @@
 #include "../FightGroups/BaseOffensiveFightGroupManager.h"
 
 
-int GetDefensiveTankCount();
+std::size_t GetDefensiveTankCount();
 std::vector<Unit> defensiveVehicleFactories;
 std::vector<Unit> weakAiBuildings;
 MAP_RECT offensiveTankStagingArea(80 + X_, 135 + Y_, 89 + X_, 145 + Y_);
@@ -145,7 +145,7 @@ void BuildAIBase(PlayerNum aiPlayerNum, LOCATION initBaseLoc)
 	AddGameMessage(offensiveFightGroups->DebugMessage().c_str());
 }
 
-int GetDefensiveTankCount()
+std::size_t GetDefensiveTankCount()
 {
 	int humanPlayerCount = HumanPlayerCount();
 	switch (humanPlayerCount)

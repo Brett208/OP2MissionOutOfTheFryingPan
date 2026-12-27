@@ -6,7 +6,7 @@ struct TargetTankCount
 {
 	map_id tankType;
 	map_id weaponType;
-	int count;
+	std::size_t count;
 };
 
 /// <summary>

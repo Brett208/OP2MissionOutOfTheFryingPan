@@ -33,15 +33,15 @@ namespace AIBaseLoc
 
 DisasterHelper disasterHelper;
 
-OffensiveFightGroup dummyNorthFightGroup(GetAIIndex(), HumanPlayerCount());
-OffensiveFightGroup dummySouthFightGroup(GetAIIndex(), HumanPlayerCount());
+OffensiveFightGroup northOffensiveFightGroup(GetAIIndex(), HumanPlayerCount());
+OffensiveFightGroup southOffensiveFightGroup(GetAIIndex(), HumanPlayerCount());
 OffensiveStateManager offensiveStateManager(
 	AIBaseLoc::northCommandCenter,
 	AIBaseLoc::southCommandCenter,
 	AIBaseLoc::northStructureFactory,
 	AIBaseLoc::southStructureFactory,
-	dummyNorthFightGroup,
-	dummySouthFightGroup);
+	northOffensiveFightGroup,
+	southOffensiveFightGroup);
 
 struct ScriptGlobal
 {
@@ -135,8 +135,8 @@ void AIInitialization()
 	Player[aiIndex].SetScientists(200);
 	SetAIIndex(aiIndex);
 	BuildAIBase(aiIndex, AIBaseLoc::weakBase);
-	BuildNorthAIBase(aiIndex, AIBaseLoc::northCommandCenter, AIBaseLoc::northStructureFactory);
-	BuildSouthAIBase(aiIndex, AIBaseLoc::southCommandCenter, AIBaseLoc::southStructureFactory);
+	BuildNorthAIBase(aiIndex, AIBaseLoc::northCommandCenter, AIBaseLoc::northStructureFactory, northOffensiveFightGroup);
+	BuildSouthAIBase(aiIndex, AIBaseLoc::southCommandCenter, AIBaseLoc::southStructureFactory, northOffensiveFightGroup);
 }
 
 static void InitializeDisasterHelper()

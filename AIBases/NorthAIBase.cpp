@@ -9,9 +9,9 @@
 #include <vector>
 
 
-void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION structureFactoryLoc)
+void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION structureFactoryLoc, OffensiveFightGroup& offensiveFightGroup)
 {
-	std::vector<Unit> defensiveVehicleFactories;
+	std::vector<Unit> vehicleFactories;
 	std::vector<Unit> buildings;
 	Unit unit;
 
@@ -34,17 +34,17 @@ void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION
 	if (HumanPlayerCount() >= 5)
 	{
 		CreateAIBuilding(unit, mapVehicleFactory, LOCATION(244 + X_, 108 + Y_), aiPlayerNum, buildings);
-		defensiveVehicleFactories.push_back(unit);
+		vehicleFactories.push_back(unit);
 	}
 	if (HumanPlayerCount() >= 4)
 	{
 		CreateAIBuilding(unit, mapVehicleFactory, LOCATION(234 + X_, 112 + Y_), aiPlayerNum, buildings);
-		defensiveVehicleFactories.push_back(unit);
+		vehicleFactories.push_back(unit);
 	}
 	if (HumanPlayerCount() >= 3)
 	{
 		CreateAIBuilding(unit, mapVehicleFactory, LOCATION(239 + X_, 112 + Y_), aiPlayerNum, buildings);
-		defensiveVehicleFactories.push_back(unit);
+		vehicleFactories.push_back(unit);
 	}
 
 	CreateTubeLine(LOCATION(241 + X_, 112 + Y_), LOCATION(252 + X_, 112+ Y_));
@@ -94,5 +94,6 @@ void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION
 
 	MAP_RECT defensiveRectPerimeter({ 214 + X_, 78 + Y_ }, { 235 + X_, 91 + Y_ });
 	MAP_RECT defensiveRectInBase({ 217 + X_, 96 + Y_ }, { 255 + X_, 131 + Y_ });
-	SetupDefensiveFightGroups(aiPlayerNum, defensiveVehicleFactories, defensiveRectPerimeter, defensiveRectInBase);
+	SetupDefensiveFightGroups(aiPlayerNum, vehicleFactories, defensiveRectPerimeter, defensiveRectInBase);
+	SetupOffensiveFightGroups(aiPlayerNum, vehicleFactories, defensiveRectPerimeter, offensiveFightGroup);
 }
