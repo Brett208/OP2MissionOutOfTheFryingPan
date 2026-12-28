@@ -12,7 +12,7 @@
 #include "../FightGroups/BaseOffensiveFightGroupManager.h"
 
 
-int GetDefensiveTankCount();
+std::size_t GetDefensiveTankCount();
 std::vector<Unit> defensiveVehicleFactories;
 std::vector<Unit> weakAiBuildings;
 MAP_RECT offensiveTankStagingArea(80 + X_, 135 + Y_, 89 + X_, 145 + Y_);
@@ -145,7 +145,7 @@ void BuildAIBase(PlayerNum aiPlayerNum, LOCATION initBaseLoc)
 	AddGameMessage(offensiveFightGroups->DebugMessage().c_str());
 }
 
-int GetDefensiveTankCount()
+std::size_t GetDefensiveTankCount()
 {
 	int humanPlayerCount = HumanPlayerCount();
 	switch (humanPlayerCount)
@@ -164,9 +164,9 @@ int GetDefensiveTankCount()
 
 void RecordBuildings(BuildingGroup& buildingGroup)
 {
-	buildingGroup.RecordBuilding(LOCATION(74 + X_, 125 + Y_), mapAgridome, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(78 + X_, 125 + Y_), mapResidence, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(81 + X_, 125 + Y_), mapMedicalCenter, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(70 + X_, 125 + Y_), mapDIRT, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(66 + X_, 128 + Y_), mapDIRT, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(74 + X_, 125 + Y_), mapAgridome, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(78 + X_, 125 + Y_), mapResidence, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(81 + X_, 125 + Y_), mapMedicalCenter, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(70 + X_, 125 + Y_), mapDIRT, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(66 + X_, 128 + Y_), mapDIRT, mapNone);
 }

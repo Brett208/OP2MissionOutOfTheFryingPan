@@ -9,9 +9,9 @@
 #include <vector>
 
 
-void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION structureFactoryLoc)
+void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION structureFactoryLoc, OffensiveFightGroup& offensiveFightGroup)
 {
-	std::vector<Unit> defensiveVehicleFactories;
+	std::vector<Unit> vehicleFactories;
 	std::vector<Unit> buildings;
 	Unit unit;
 
@@ -34,17 +34,17 @@ void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION
 	if (HumanPlayerCount() >= 5)
 	{
 		CreateAIBuilding(unit, mapVehicleFactory, LOCATION(244 + X_, 108 + Y_), aiPlayerNum, buildings);
-		defensiveVehicleFactories.push_back(unit);
+		vehicleFactories.push_back(unit);
 	}
 	if (HumanPlayerCount() >= 4)
 	{
 		CreateAIBuilding(unit, mapVehicleFactory, LOCATION(234 + X_, 112 + Y_), aiPlayerNum, buildings);
-		defensiveVehicleFactories.push_back(unit);
+		vehicleFactories.push_back(unit);
 	}
 	if (HumanPlayerCount() >= 3)
 	{
 		CreateAIBuilding(unit, mapVehicleFactory, LOCATION(239 + X_, 112 + Y_), aiPlayerNum, buildings);
-		defensiveVehicleFactories.push_back(unit);
+		vehicleFactories.push_back(unit);
 	}
 
 	CreateTubeLine(LOCATION(241 + X_, 112 + Y_), LOCATION(252 + X_, 112+ Y_));
@@ -65,10 +65,10 @@ void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION
 
 	RecordTubeLine(buildingGroup, LOCATION(219 + X_, 94 + Y_), LOCATION(243 + X_, 98 + Y_));
 
-	buildingGroup.RecordBuilding(LOCATION(251 + X_, 100 + Y_), mapDIRT, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(235 + X_, 103 + Y_), mapAgridome, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(251 + X_, 103 + Y_), mapDIRT, mapNone);
-	buildingGroup.RecordBuilding(LOCATION(236 + X_, 100 + Y_), mapMedicalCenter, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(251 + X_, 100 + Y_), mapDIRT, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(235 + X_, 103 + Y_), mapAgridome, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(251 + X_, 103 + Y_), mapDIRT, mapNone);
+	RecordBuildingConst(buildingGroup, LOCATION(236 + X_, 100 + Y_), mapMedicalCenter, mapNone);
 
 	CreateCommonMineGroup3Bar(LOCATION(225 + X_, 112 + Y_), aiPlayerNum, buildings);
 
@@ -94,5 +94,6 @@ void BuildNorthAIBase(PlayerNum aiPlayerNum, LOCATION commandCenterLoc, LOCATION
 
 	MAP_RECT defensiveRectPerimeter({ 214 + X_, 78 + Y_ }, { 235 + X_, 91 + Y_ });
 	MAP_RECT defensiveRectInBase({ 217 + X_, 96 + Y_ }, { 255 + X_, 131 + Y_ });
-	SetupDefensiveFightGroups(aiPlayerNum, defensiveVehicleFactories, defensiveRectPerimeter, defensiveRectInBase);
+	SetupDefensiveFightGroups(aiPlayerNum, vehicleFactories, defensiveRectPerimeter, defensiveRectInBase);
+	SetupOffensiveFightGroups(aiPlayerNum, vehicleFactories, defensiveRectPerimeter, offensiveFightGroup);
 }

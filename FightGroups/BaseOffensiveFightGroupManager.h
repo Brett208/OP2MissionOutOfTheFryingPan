@@ -12,20 +12,23 @@
 class BaseOffensiveFightGroupManager
 {
 public:
-	BaseOffensiveFightGroupManager(PlayerNum aiPlayerNum, int humanPlayerCount, std::vector<TargetTankCount> initialTankCount, MAP_RECT tankStagingArea) :
-		offensiveFightGroup(aiPlayerNum, humanPlayerCount), 
-		offensiveTankCount(initialTankCount),
-		aiPlayerNum(aiPlayerNum),
-		humanPlayerCount(humanPlayerCount),
-		tankStagingArea(tankStagingArea)
-	{}
+	BaseOffensiveFightGroupManager(
+		PlayerNum aiPlayerNum,
+		int humanPlayerCount,
+		std::vector<TargetTankCount> initialTankCount,
+		MAP_RECT tankStagingArea) : 
+			offensiveTankCount(initialTankCount),
+			aiPlayerNum(aiPlayerNum),
+			humanPlayerCount(humanPlayerCount),
+			tankStagingArea(tankStagingArea)
+	{ }
+
 	void Update();
 	void AddFightGroup(std::vector<Unit> vehicleFactories);
 	void EnableAttack() { canAttack = true; }
 	std::string DebugMessage();
 
 private:
-	OffensiveFightGroup offensiveFightGroup;
 	bool canAttack = false;
 	std::vector<std::unique_ptr<OffensiveFightGroup>> offensiveFightGroups;
 	std::vector<TargetTankCount> offensiveTankCount;

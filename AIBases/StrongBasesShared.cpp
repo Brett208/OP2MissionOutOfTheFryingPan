@@ -1,10 +1,11 @@
 #include "StrongBasesShared.h"
 #include "../FightGroups/DefensiveFightGroup.h"
+#include "../FightGroups/OffensiveFightGroup.h"
 #include "../AIPlayer.h"
 
 namespace
 {
-	int GetDefensiveTankCount()
+	std::size_t GetDefensiveTankCount()
 	{
 		int humanPlayerCount = HumanPlayerCount();
 		switch (humanPlayerCount)
@@ -41,4 +42,12 @@ void SetupDefensiveFightGroups(PlayerNum aiPlayerNum, const std::vector<Unit> ve
 
 	defensiveFightGroupPerimeter.Initialize(interiorRect, vehicleFactories);
 	defensiveFightGroupPerimeter.Populate(targetTanks);
+}
+
+void SetupOffensiveFightGroups(PlayerNum aiPlayerNum, const std::vector<Unit> vehicleFactories, MAP_RECT perimeterRect, OffensiveFightGroup& offensiveFightGroup)
+{
+	const std::vector<TargetTankCount> targetTanks{
+		TargetTankCount{ map_id::mapLynx, map_id::mapMicrowave, vehicleFactories.size() * 6 }
+	};
+	offensiveFightGroup.Initialize(perimeterRect, vehicleFactories, targetTanks);
 }
